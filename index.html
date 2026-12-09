@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нейроарсенал — Злой библиотекарь</title>
+<style>
+:root {
+  --yellow: #ffdc00;
+  --black: #111111;
+  --panel: #1c1c1c;
+  --border: #383838;
+  --muted: #b5b5b5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+button, input, select, textarea {
+  font: inherit;
+}
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 24px;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.brand {
+  color: var(--yellow);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: var(--yellow); }
+.hero {
+  padding: 75px 0 55px;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  color: var(--yellow);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+h1 {
+  font-size: clamp(34px, 8vw, 94px);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin: 18px 0;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: clamp(25px, 4vw, 40px);
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 19px;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: bold;
+  text-decoration: none;
+}
+.btn:hover { background: #ffe74d; }
+.btn-secondary {
+  background: #252525;
+  color: white;
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: #363636; }
+.stats {
+  display: flex;
+  gap: 45px;
+  flex-wrap: wrap;
+  margin-top: 38px;
+}
+.stat strong {
+  display: block;
+  color: var(--yellow);
+  font-size: 32px;
+  line-height: 1.2;
+}
+.stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+section { padding: 50px 0; }
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  background: #222;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--yellow);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+.filter {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+.filter.active {
+  background: var(--yellow);
+  color: black;
+  border-color: var(--yellow);
+  font-weight: bold;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.card {
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { border-color: #777; }
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.category {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--yellow);
+  letter-spacing: 1px;
+}
+.star {
+  background: transparent;
+  color: var(--yellow);
+  border: 0;
+  font-size: 25px;
+}
+.card h3 {
+  font-size: 21px;
+  line-height: 1.3;
+  margin: 14px 0;
+}
+.prompt-text {
+  color: #ccc;
+  font-size: 14px;
+  white-space: pre-wrap;
+  flex-grow: 1;
+  margin-bottom: 20px;
+}
+.card .btn { width: 100%; }
+.muted { color: var(--muted); }
+.generator {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 14px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.field { margin-bottom: 18px; }
+.output {
+  margin-top: 25px;
+  border-left: 4px solid var(--yellow);
+  background: #111;
+  padding: 20px;
+  border-radius: 6px;
+}
+.output pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+.notice {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+footer {
+  padding: 35px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+@media(max-width: 850px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width: 550px) {
+  .container { padding: 0 16px; }
+  .grid, .form-grid { grid-template-columns: 1fr; }
+  .hero { padding: 40px 0; }
+  .generator { padding: 18px; }
+  .stats { gap: 22px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="brand">ЗЛОЙ БИБЛИОТЕКАРЬ®</div>
+    <nav>
+      <a href="#library">База промптов</a>
+      <a href="#generator">Генератор</a>
+      <a href="#guide">Инструкция</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="eyebrow">ЦИФРОВЫЕ ИНСТРУМЕНТЫ ДЛЯ БИБЛИОТЕК</div>
+    <h1>НЕЙРО<span style="color:#ffdc00">АРСЕНАЛ.</span></h1>
+    <p>Работай умнее. Создавай больше. База профессиональных промптов и генераторы запросов для современных библиотечных специалистов.</p>
+    <div class="actions">
+      <a class="btn" href="#library">Открыть базу →</a>
+      <a class="btn btn-secondary" href="#generator">Создать свой промпт</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="total">0</strong><span>Готовых промптов</span></div>
+      <div class="stat"><strong id="categoryCount">0</strong><span>Категорий</span></div>
+      <div class="stat"><strong>24/7</strong><span>Свободный доступ</span></div>
+    </div>
+  </div>
+
+  <section id="library">
+    <div class="eyebrow">01 / БИБЛИОТЕКА ЗАПРОСОВ</div>
+    <h2>База промптов</h2>
+    <input id="search" type="search" placeholder="Найти промпт по названию, теме или задаче..." aria-label="Поиск промптов">
+    <div id="filters" class="filters"></div>
+    <p id="count" class="muted"></p>
+    <div id="cards" class="grid"></div>
+  </section>
+
+  <section id="generator">
+    <div class="eyebrow">02 / КОНСТРУКТОР ЗАПРОСОВ</div>
+    <h2>Генератор промптов</h2>
+    <p class="muted">Заполни параметры и получи готовый запрос для нейросети.</p>
+    <form class="generator" id="generatorForm">
+      <div class="field">
+        <label for="task">Что необходимо создать?</label>
+        <select id="task"></select>
+      </div>
+      <div class="field">
+        <label for="topic">Тема или задача</label>
+        <input id="topic" required placeholder="Например, литературный фестиваль">
+      </div>
+      <div class="field">
+        <label for="audience">Целевая аудитория</label>
+        <input id="audience" placeholder="Например, подростки 12–15 лет">
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="duration">Продолжительность (необязательно)</label>
+          <input id="duration" placeholder="Например, 60 минут">
+        </div>
+        <div class="field">
+          <label for="budget">Бюджет (необязательно)</label>
+          <input id="budget" placeholder="Например, до 3000 рублей">
+        </div>
+      </div>
+      <div class="field">
+        <label for="details">Дополнительные требования</label>
+        <textarea id="details" rows="4" placeholder="Формат, стиль, ограничения, количество участников и другие условия"></textarea>
+      </div>
+      <button class="btn" type="submit">Сгенерировать промпт →</button>
+      <div class="output" id="output" hidden>
+        <div class="category">ТВОЙ ГОТОВЫЙ ПРОМПТ</div>
+        <pre id="generated"></pre>
+        <button class="btn" id="copyGenerated" type="button">Копировать промпт</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="guide">
+    <div class="eyebrow">03 / КАК ЭТО РАБОТАЕТ</div>
+    <h2>Инструкция</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="category">ШАГ 01</div>
+        <h3>Выбери задачу</h3>
+        <p class="muted">Найди подходящий промпт в базе или создай собственный с помощью генератора.</p>
+      </article>
+      <article class="card">
+        <div class="category">ШАГ 02</div>
+        <h3>Скопируй запрос</h3>
+        <p class="muted">Замени параметры в квадратных скобках своими данными и вставь запрос в выбранную нейросеть.</p>
+      </article>
+      <article class="card">
+        <div class="category">ШАГ 03</div>
+        <h3>Проверь результат</h3>
+        <p class="muted">Уточняй запрос, редактируй ответ и проверяй факты перед использованием.</p>
+      </article>
+    </div>
+    <p class="notice">Не передавай нейросетям персональные данные читателей и конфиденциальные документы. Проверяй библиографические сведения, цитаты, статистику и авторские права. Генератор работает по шаблонам и не подключён к внешним нейросетям.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="brand">ЗЛОЙ БИБЛИОТЕКАРЬ</div>
+    <p>Нейроарсенал — авторский проект для библиотечных специалистов.</p>
+    <p>© 2026. Все права защищены.</p>
+  </div>
+</footer>
+
+<script>
+const prompts = [
+  {
+    category: "Мероприятия",
+    title: "Нестандартное мероприятие",
+    text: "Ты — креативный продюсер культурных событий. Предложи пять оригинальных концепций библиотечного мероприятия на тему [тема] для аудитории [возраст]. Продолжительность [время], бюджет [сумма]. Избегай традиционных лекций и шаблонных викторин. Для каждой идеи укажи название, механику, ресурсы и ожидаемый результат."
+  },
+  {
+    category: "Мероприятия",
+    title: "Подробный сценарий",
+    text: "Ты — опытный сценарист библиотечных мероприятий. Разработай подробный сценарий на тему [тема] для [аудитория]. Продолжительность [время]. Включи поминутный план, реплики ведущего, интерактивные задания, реквизит и варианты адаптации."
+  },
+  {
+    category: "Мероприятия",
+    title: "Литературный квест",
+    text: "Разработай литературный квест на тему [тема] для [аудитория]. Предложи сюжет, шесть взаимосвязанных станций, задания, подсказки, ответы и правила подсчёта баллов. Используй только проверяемые литературные факты."
+  },
+  {
+    category: "Соцсети",
+    title: "Продающий пост",
+    text: "Ты — маркетолог в сфере культуры. Напиши убедительный пост о [продукт или мероприятие] для аудитории [аудитория]. Начни с проблемы читателя, покажи пользу предложения, раскрой преимущества и заверши конкретным призывом к действию. Не придумывай отзывы, скидки и статистику."
+  },
+  {
+    category: "Соцсети",
+    title: "Контент-план на месяц",
+    text: "Разработай контент-план для сообщества библиотеки ВКонтакте на 30 дней. Целевая аудитория [аудитория]. Чередуй образовательный, развлекательный, экспертный и событийный контент. Представь таблицу: дата, рубрика, тема, формат, цель и идея визуала."
+  },
+  {
+    category: "Соцсети",
+    title: "Анонс мероприятия",
+    text: "Напиши привлекательный анонс библиотечного мероприятия на основе следующих фактов: [информация]. Объясни, почему человеку стоит прийти. Укажи дату, время, место, условия участия и призыв к регистрации. Не добавляй отсутствующие сведения."
+  },
+  {
+    category: "Книжные выставки",
+    title: "Современная книжная выставка",
+    text: "Ты — куратор книжных выставок и специалист по визуальному мерчандайзингу. Разработай концепцию выставки на тему [тема]. Предложи оригинальное название, четыре тематических раздела, цветовую палитру, оформление и интерактивные элементы."
+  },
+  {
+    category: "Книжные выставки",
+    title: "Названия и разделители",
+    text: "Придумай 15 выразительных названий книжной выставки на тему [тема]. Избегай клише. Для трёх наиболее сильных вариантов предложи по четыре тематических разделителя и короткую концепцию оформления."
+  },
+  {
+    category: "Дизайн",
+    title: "Афиша мероприятия",
+    text: "Ты — арт-директор культурного проекта. Составь промпт для генерации афиши на тему [тема]. Опиши композицию, цветовую палитру, освещение, стиль, главный объект и пропорции. Предусмотри свободное место для добавления текста в графическом редакторе."
+  },
+  {
+    category: "Дизайн",
+    title: "Единый визуальный стиль",
+    text: "Разработай визуальную концепцию серии библиотечных материалов на тему [тема]. Определи палитру, типографику, композиционные принципы и повторяющиеся графические элементы. Предложи пять согласованных промптов для генерации изображений."
+  },
+  {
+    category: "Документы",
+    title: "Официальное письмо",
+    text: "Подготовь официальное деловое письмо от имени библиотеки адресату [адресат] по вопросу [вопрос]. Используй предоставленные факты [факты]. Соблюдай деловой стиль, логичную структуру и вежливый тон. Не выдумывай реквизиты и правовые основания."
+  },
+  {
+    category: "Документы",
+    title: "Отчёт о мероприятии",
+    text: "Составь аналитический отчёт о библиотечном мероприятии на основе данных [данные]. Включи цель, формат, фактические результаты, обратную связь и рекомендации. Не придумывай показатели посещаемости и другие отсутствующие сведения."
+  },
+  {
+    category: "Проекты",
+    title: "Концепция библиотечного проекта",
+    text: "Ты — эксперт по социокультурному проектированию. Разработай концепцию проекта на тему [тема] для [аудитория]. Определи проблему, цель, задачи, мероприятия, ресурсы, партнёров, измеримые результаты и риски. Отдельно обозначь предположения, требующие проверки."
+  },
+  {
+    category: "Проекты",
+    title: "Грантовая заявка",
+    text: "Помоги подготовить структуру грантовой заявки на библиотечный проект [описание]. Сначала задай уточняющие вопросы о конкурсе, целевой аудитории и бюджете. Затем предложи структуру заявки. Не выдумывай требования грантодателя."
+  },
+  {
+    category: "Книги и чтение",
+    title: "Книжная подборка",
+    text: "Подготовь рекомендательную подборку литературы на тему [тема] для [аудитория]. Укажи автора, название и краткое обоснование рекомендации. Не выдумывай произведения. Отмечай сведения, в которых не уверен, для последующей проверки по библиотечным каталогам."
+  },
+  {
+    category: "Книги и чтение",
+    title: "Вопросы для книжного клуба",
+    text: "Разработай 15 открытых вопросов для обсуждения книги [автор и название]. Сосредоточься на мотивах героев, этических дилеммах, авторских идеях и личных интерпретациях. Избегай вопросов, требующих простого пересказа сюжета."
+  },
+  {
+    category: "Презентации",
+    title: "Структура презентации",
+    text: "Разработай структуру презентации из [число] слайдов на тему [тема] для [аудитория]. Для каждого слайда предложи заголовок, ключевую мысль, короткий текст и идею визуального сопровождения. Один слайд — одна основная идея."
+  },
+  {
+    category: "Презентации",
+    title: "Инфографика",
+    text: "Предложи концепцию инфографики на основе следующих данных: [данные]. Определи ключевые выводы, подходящие диаграммы, структуру и визуальную иерархию. Не добавляй вымышленные показатели."
+  },
+  {
+    category: "Видео",
+    title: "Рекламный видеоролик",
+    text: "Ты — режиссёр коротких рекламных роликов. Создай покадровый сценарий видеоролика библиотеки на тему [тема] длительностью [секунды]. Для каждого кадра укажи длительность, визуал, движение камеры, текст и звук."
+  },
+  {
+    category: "Видео",
+    title: "Буктрейлер",
+    text: "Разработай концепцию буктрейлера по книге [автор и название]. Создай интригующий сценарий без ключевых спойлеров. Предложи последовательность кадров, закадровый текст и атмосферу музыкального сопровождения. Учитывай авторские права."
+  }
+];
+
+const templates = {
+  "Сценарий мероприятия": [
+    "Ты — опытный сценарист и библиотечный методист.",
+    "Подготовь подробный сценарий, поминутный план, реплики ведущего, интерактивные задания, список реквизита и способы вовлечения участников."
+  ],
+  "Книжная выставка": [
+    "Ты — куратор книжных выставок и специалист по визуальному мерчандайзингу.",
+    "Предложи оригинальное название, четыре тематических раздела, концепцию оформления, интерактивные элементы и критерии отбора литературы."
+  ],
+  "Пост для социальных сетей": [
+    "Ты — профессиональный копирайтер и маркетолог в сфере культуры.",
+    "Напиши готовый пост с сильным заголовком, понятной пользой для аудитории и призывом к действию. Избегай канцеляризмов и вымышленных обещаний."
+  ],
+  "Литературный квест": [
+    "Ты — разработчик образовательных игр.",
+    "Создай сюжет, последовательность станций, задания, подсказки, ответы, правила и систему подсчёта баллов."
+  ],
+  "Концепция проекта": [
+    "Ты — эксперт по социокультурному проектированию.",
+    "Определи проблему, цель, задачи, этапы реализации, ресурсы, партнёров, показатели эффективности и риски."
+  ],
+  "Афиша или иллюстрация": [
+    "Ты — профессиональный арт-директор.",
+    "Составь подробный промпт для генератора изображений. Опиши композицию, объекты, палитру, освещение, стиль и формат изображения."
+  ],
+  "Презентация": [
+    "Ты — эксперт по созданию профессиональных презентаций.",
+    "Разработай структуру слайдов, заголовки, основные мысли, краткие тексты и идеи визуального оформления."
+  ],
+  "Официальный документ": [
+    "Ты — специалист по деловой коммуникации.",
+    "Подготовь структурированный документ в официально-деловом стиле. Не выдумывай реквизиты, законодательные нормы и фактические сведения."
+  ],
+  "Книжная подборка": [
+    "Ты — специалист по рекомендательной библиографии.",
+    "Предложи тематическую подборку с авторами, названиями и краткими аннотациями. Отдельно отметь сведения, требующие проверки."
+  ],
+  "Видеоролик": [
+    "Ты — режиссёр и сценарист коротких видеороликов.",
+    "Разработай покадровый сценарий с описанием визуала, длительности кадров, движения камеры, текста и звука."
+  ]
+};
+
+let favorites = [];
+try {
+  const saved = JSON.parse(localStorage.getItem("neuroFavorites") || "[]");
+  if (Array.isArray(saved)) favorites = saved;
+} catch(e) {}
+
+let selectedCategory = "Все";
+const categories = [...new Set(prompts.map(p => p.category))];
+const cards = document.getElementById("cards");
+const filters = document.getElementById("filters");
+const search = document.getElementById("search");
+
+document.getElementById("total").textContent = prompts.length;
+document.getElementById("categoryCount").textContent = categories.length;
+
+function make(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+async function copyText(text, button) {
+  const original = button.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "✓ Скопировано";
+  } catch(e) {
+    window.prompt("Скопируй текст вручную:", text);
+  }
+  setTimeout(() => button.textContent = original, 1800);
+}
+
+function renderFilters() {
+  filters.replaceChildren();
+  ["Все", ...categories, "Избранное"].forEach(category => {
+    const button = make("button",
+      "filter" + (selectedCategory === category ? " active" : ""),
+      category === "Избранное" ? "★ Избранное" : category
+    );
+    button.onclick = () => {
+      selectedCategory = category;
+      renderFilters();
+      renderCards();
+    };
+    filters.append(button);
+  });
+}
+
+function renderCards() {
+  cards.replaceChildren();
+  const query = search.value.toLowerCase().trim();
+  const results = prompts.map((p, i) => ({...p, id:i}))
+    .filter(p => {
+      const categoryMatch =
+        selectedCategory === "Все" ||
+        selectedCategory === p.category ||
+        (selectedCategory === "Избранное" && favorites.includes(p.id));
+      const textMatch = (p.title + " " + p.text + " " + p.category)
+        .toLowerCase().includes(query);
+      return categoryMatch && textMatch;
+    });
+
+  document.getElementById("count").textContent =
+    "Найдено промптов: " + results.length;
+
+  if (!results.length) {
+    cards.append(make("p", "muted", "Ничего не найдено. Попробуй другой запрос или категорию."));
+  }
+
+  results.forEach(p => {
+    const card = make("article", "card");
+    const top = make("div", "card-top");
+    top.append(make("span", "category", p.category));
+    const star = make("button", "star", favorites.includes(p.id) ? "★" : "☆");
+    star.setAttribute("aria-label", "Добавить или удалить из избранного");
+    star.setAttribute("aria-pressed", favorites.includes(p.id));
+    star.onclick = () => {
+      favorites = favorites.includes(p.id)
+        ? favorites.filter(id => id !== p.id)
+        : [...favorites, p.id];
+      try {
+        localStorage.setItem("neuroFavorites", JSON.stringify(favorites));
+      } catch(e) {}
+      renderCards();
+    };
+    top.append(star);
+    card.append(top);
+    card.append(make("h3", "", p.title));
+    card.append(make("div", "prompt-text", p.text));
+    const button = make("button", "btn", "Копировать промпт");
+    button.onclick = () => copyText(p.text, button);
+    card.append(button);
+    cards.append(card);
+  });
+}
+
+search.addEventListener("input", renderCards);
+renderFilters();
+renderCards();
+
+const taskSelect = document.getElementById("task");
+Object.keys(templates).forEach(task => {
+  const option = make("option", "", task);
+  option.value = task;
+  taskSelect.append(option);
+});
+
+document.getElementById("generatorForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const val = id => document.getElementById(id).value.trim();
+  const task = val("task");
+  const template = templates[task];
+
+  const lines = [
+    template[0],
+    "",
+    "Задача: " + task + ".",
+    "Тема: " + val("topic") + "."
+  ];
+
+  if (val("audience")) lines.push("Целевая аудитория: " + val("audience") + ".");
+  if (val("duration")) lines.push("Продолжительность: " + val("duration") + ".");
+  if (val("budget")) lines.push("Бюджет: " + val("budget") + ".");
+  if (val("details")) lines.push("Дополнительные требования: " + val("details") + ".");
+
+  lines.push(
+    "",
+    template[1],
+    "",
+    "Учитывай реальные возможности библиотеки. Избегай шаблонных решений. Не выдумывай факты и источники. Если информации недостаточно, задай уточняющие вопросы."
+  );
+
+  const result = lines.join("\n");
+  document.getElementById("generated").textContent = result;
+  document.getElementById("output").hidden = false;
+  document.getElementById("copyGenerated").onclick = function() {
+    copyText(result, this);
+  };
+});
+</script>
+</body>
+</html>
